@@ -1,3 +1,4 @@
+import img3 from './img3.png'
 import user_image from './user-image.png';
 import code_icon from './code-icon.png';
 import code_icon_dark from './code-icon-dark.png';
