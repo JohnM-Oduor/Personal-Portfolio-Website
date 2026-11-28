@@ -50,43 +50,6 @@ portfolio/
 └── README.md
 ```
 
-*Note: The folder structure may vary depending on the version of the project.*
-
-## ⚙️ Getting Started
-
-To run the project locally:
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/JohnM-Oduor/your-portfolio-repository.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd your-portfolio-repository
-```
-
-**3. Install dependencies**
-
-```bash
-npm install
-```
-
-**4. Start the development server**
-
-```bash
-npm run dev
-```
-
-**5. Open your browser**
-
-Visit [http://localhost:3000](http://localhost:3000) to view the portfolio.
-
-## 🌐 Live Demo
-
-Check out my portfolio: **[Add your deployed portfolio URL here]**
 
 ## 📬 Contact Me
 
