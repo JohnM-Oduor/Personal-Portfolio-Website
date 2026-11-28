@@ -1,4 +1,4 @@
-import img3 from './img3.png'
+import img3 from './img3.png';
 import user_image from './user-image.png';
 import code_icon from './code-icon.png';
 import code_icon_dark from './code-icon-dark.png';
@@ -39,6 +39,7 @@ import right_arrow_bold_dark from './right-arrow-bold-dark.png';
 import pic_img from './pic-img.png';
 
 export const assets = {
+    img3,
     pic_img,
     user_image,
     profile_img,
