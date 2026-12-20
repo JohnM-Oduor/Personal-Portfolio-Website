@@ -14,13 +14,13 @@ const Footer = () => {
 </h2>
 
         <div className='w-max flex items-center gap-2 mx-auto'>
-          <Image src={assets.mail_icon} alt='' className='w-6' />
+          <Image src={assets.mail_icon} alt='' className='w-6 dark:invert' />
           oduorjohn104@gmail.com
         </div>
       </div>
 
       <div className='text-center sm:flex items-center justify-between border-t
-        border-gray-400 mx-[10%] mt-12 py-6'>
+        border-gray-400 dark:border-white/30 mx-[10%] mt-12 py-6'>
         <p>© 2024 John Oduor. All rights reserved.</p>
 
         <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0'>

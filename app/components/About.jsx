@@ -44,16 +44,12 @@ const About = () => {
                whileInView={{opacity:1}}
                transition={{duration: 0.6, delay:0.8}}
                className='flex-1'>
-              <p className='mb-[-280] max-w-2xl font-Ovo mt-[-10]'>I am a passionate and creative individual with a strong talent for both technology and music. 
-                I have expertise in front-end development, including HTML, CSS, JavaScript, and React, 
-                allowing me to build visually appealing and responsive web applications.
-                 At the same time, I am deeply dedicated to music and proficient in playing multiple instruments, 
-                 including the double bass, which has helped me develop discipline, creativity, and adaptability.
-                 Additionally, I have skills in graphic design using Adobe Illustrator, enabling me to create 
-                 visually compelling designs. 
-                My unique combination of technical and artistic skills enables me to approach problems with 
-                innovation and precision. 
-                I am always eager to learn, grow, and refine my abilities to excel in coding, musical expression, and design.
+              <p className='mb-[-280] max-w-2xl font-Ovo mt-[-10]'>
+              I am a passionate and creative individual with skills in front-end development 
+              using HTML, CSS, JavaScript, and Next.js. I am also a dedicated musician, 
+              proficient in playing multiple instruments, including the double bass, and have graphic 
+              design skills using Adobe Illustrator. I enjoy combining technology and 
+              creativity to develop innovative solutions and continuously improve my abilities.
                 </p>
                 <motion.ul 
                    initial={{opacity:0}}
@@ -67,12 +63,12 @@ const About = () => {
                  initial={{opacity: 0}}
                  whileHover={{scale: 1.05}}
                  transition={{duration: 0.5, delay: index * 0.1}}
-                 className='border-[0.5px] border-gray-400 
-                  rounded-xl p-6 cursor-pointer hover:bg-gray-200 hover:translate-y-1 duration-500 hover:shadow-black'
+                 className='border-[0.5px] border-gray-400 dark:border-white/30
+                  rounded-xl p-6 cursor-pointer hover:bg-gray-200 dark:hover:bg-darkHover/50 hover:translate-y-1 duration-500 hover:shadow-black dark:hover:shadow-white'
                   key={index}>
-                    <Image src={icon} alt={title} className='w-7 mt-3'/>
-                    <h3 className='my-4 font-semibold text-gray-700'>{title}</h3>
-                    <p className='text-gray-600 text-sm'>{description}</p>
+                    <Image src={icon} alt={title} className='w-7 mt-3 dark:invert'/>
+                    <h3 className='my-4 font-semibold text-gray-700 dark:text-white'>{title}</h3>
+                    <p className='text-gray-600 dark:text-white/80 text-sm'>{description}</p>
                 </motion.li>
                 
                   ))}
@@ -84,7 +80,7 @@ const About = () => {
                    initial={{y: 20, opacity:0 }}
                    whileInView={{y: 0, opacity: 1}}
                    transition={{delay:1.3, duration: 0.6}}
-                  className='my-6 text-gray-500 font-Ovo mt-[-220] sm:mt-21 lg:mt-[-220'>Tools I use</motion.h4>
+                  className='my-6 text-gray-500 dark:text-white/80 font-Ovo mt-[-280] sm:mt-21 lg:mt-[-220'>Tools I use</motion.h4>
                   
                  <motion.ul 
                      initial={{ opacity:0 }}
@@ -95,9 +91,9 @@ const About = () => {
                     <motion.li
                     whileInView={{opacity:1}}
                     className='flex items-center justify-center 
-                    w-12 sm:w-14 aspect-square border border-gray-400
+                    w-12 sm:w-14 aspect-square border border-gray-400 dark:border-white/30
                     rounded-lg cursor-pointer hover:translate-y-1 
-                    duration-500 hover:shadow-back'
+                    duration-500 hover:shadow-back dark:hover:bg-darkHover/50'
                     key={index}>
                        <Image src={tool} alt='Tool' className='w-5 sm:w-7'/>
                     </motion.li>
