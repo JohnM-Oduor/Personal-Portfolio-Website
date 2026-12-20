@@ -37,7 +37,7 @@ const Contact = () => {
      whileInView={{opacity: 1}}
      transition={{duration: 1}}
 
-    id='contact' className='w-full px-[12%] py-10 scroll-mt-20 bg-[url("/footer-bg-color.png")] bg-no-repeat bg-center bg-[length:90%_auto]'>
+    id='contact' className='w-full px-[12%] py-10 scroll-mt-20 bg-[url("/footer-bg-color.png")] dark:bg-none bg-no-repeat bg-center bg-[length:90%_auto]'>
       <motion.h4 
        initial={{y: -20, opacity: 0}}
        whileInView={{y:0, opacity: 1}}
@@ -77,7 +77,9 @@ const Contact = () => {
             type='text'
             placeholder='Enter your name'
             required
-            className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white'
+            className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white
+            text-black placeholder-gray-400
+            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
             name='name'/>
           <motion.input
             initial={{ x: 50, opacity: 0}}
@@ -87,7 +89,9 @@ const Contact = () => {
             type='email'
             placeholder='Enter your email'
             required
-            className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white'
+            className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white
+            text-black placeholder-gray-400
+            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
             name='email'/>
         </div>
         <motion.textarea
@@ -98,7 +102,9 @@ const Contact = () => {
           rows='6'
           placeholder='Enter your message'
           required
-          className='w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6'
+          className='w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6
+          text-black placeholder-gray-400
+          dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
           name='message'></motion.textarea>
 
         <motion.button
@@ -106,7 +112,7 @@ const Contact = () => {
           transition={{ duration: 0.3 }}
           type='submit'
           className='py-3 px-8 w-max flex items-center justify-between gap-2  
-          text-white rounded-full mx-auto hover:bg-black duration-500 cursor-pointer'
+          text-white rounded-full mx-auto hover:bg-black dark:hover:bg-darkHover duration-500 cursor-pointer'
         >
           Submit now 
         </motion.button>

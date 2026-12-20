@@ -84,7 +84,7 @@ const About = () => {
                    initial={{y: 20, opacity:0 }}
                    whileInView={{y: 0, opacity: 1}}
                    transition={{delay:1.3, duration: 0.6}}
-                  className='my-6 text-gray-700 font-Ovo mt-[-220] sm:mt-10 lg:mt-[-220'>Tools I use</motion.h4>
+                  className='my-6 text-gray-500 font-Ovo mt-[-220] sm:mt-21 lg:mt-[-220'>Tools I use</motion.h4>
                   
                  <motion.ul 
                      initial={{ opacity:0 }}
