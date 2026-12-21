@@ -83,24 +83,36 @@ export const assets = {
 
 export const workData = [
     {
-        title: 'Dragon Game',
-        description: 'Web Design Game',
-        bgImage: '/work-1.png',
-    },
-    {
         title: 'Task Manager',
-        description: 'Task Manager App',
+        description: 'Add, edit, complete, and delete tasks to stay organized.',
         bgImage: '/work-2.png',
+        tech: ['Next.js', 'Tailwind', 'JavaScript'],
+        liveUrl: '',   // e.g. 'https://your-task-manager.vercel.app'
+        githubUrl: '', // e.g. 'https://github.com/JohnM-Oduor/task-manager'
     },
     {
         title: 'Registration App',
-        description: 'Web Design',
+        description: 'Responsive sign-up form with input validation.',
         bgImage: '/work-3.png',
+        tech: ['React', 'CSS', 'JavaScript'],
+        liveUrl: '',
+        githubUrl: '',
+    },
+    {
+        title: 'Dragon Game',
+        description: 'Interactive browser game built with vanilla web technologies.',
+        bgImage: '/work-1.png',
+        tech: ['HTML', 'CSS', 'JavaScript'],
+        liveUrl: '',
+        githubUrl: '',
     },
     {
         title: 'Cat Photo Gallery',
-        description: 'Graphic Design',
+        description: 'Responsive photo gallery layout with a clean grid design.',
         bgImage: '/work-4.png',
+        tech: ['HTML', 'CSS'],
+        liveUrl: '',
+        githubUrl: '',
     },
 ]
 

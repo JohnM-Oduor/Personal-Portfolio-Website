@@ -13,7 +13,7 @@ const Header = () => {
      whileInView={{scale: 1}}
      transition={{duration: 0.8, type: 'spring', stiffness: 100}}
      >
-      <Image src={pic_img} alt='' className='rounded-full w-28 ml-0 mt-45 mb-[-30]' />
+      <Image src={pic_img} alt='John Oduor' className='rounded-full w-28 ml-0 mt-45 mb-[-30]' />
      </motion.div>
     <motion.h3 
      initial={{y:-20, opacity:0}}
@@ -36,8 +36,8 @@ const Header = () => {
           whileInView={{opacity:1}}
           transition={{duration: 0.6, delay: 0.7}}
            className='max-w-2xl mx-auto font-Ovo'> 
-            I am a frontend developer from Nairobi, Kenya with 4 years of experience
-            in designing multiple apps like Todo App.
+            I am a frontend developer from Nairobi, Kenya with years of experience
+            building fast, responsive web apps with React and Next.js.
         </motion.p>
 
 
@@ -55,7 +55,7 @@ const Header = () => {
           initial={{y: 30, opacity:0}}
           whileInView={{y: 0, opacity:1}}
           transition={{duration: 0.6, delay: 1.2}}
-          href="/john-resume (1).pdf" 
+          href="/john-resume.pdf" 
           download 
           className='px-10 py-3 border rounded-full border-gray-500 dark:border-white/50 flex items-center gap-2 
           text-gray-700 dark:text-white/80 hover:bg-lightHover dark:hover:bg-white/10 hover:scale-105 active:scale-95 active:translate-y-[2px] 

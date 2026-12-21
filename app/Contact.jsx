@@ -6,27 +6,43 @@ import { motion } from "motion/react"
 const Contact = () => {
 
   const [result, setResult] = React.useState("");
+  const [sending, setSending] = React.useState(false);
+  const [isError, setIsError] = React.useState(false);
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
+
+    setSending(true);
+    setIsError(false);
     setResult("Sending....");
-    const formData = new FormData(event.target);
+    const form = event.target;
+    const formData = new FormData(form);
 
     formData.append("access_key", "b379c3a8-46ff-41b8-93ba-25665913c8fe");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (data.success) {
-      setResult("Form Submitted Successfully");
-      event.target.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message);
+      if (data.success) {
+        setResult("Form Submitted Successfully");
+        form.reset();
+      } else {
+        console.log("Error", data);
+        setIsError(true);
+        setResult(data.message);
+      }
+    } catch (error) {
+      console.log("Error", error);
+      setIsError(true);
+      setResult("Something went wrong. Please check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   };
    
@@ -77,9 +93,11 @@ const Contact = () => {
             type='text'
             placeholder='Enter your name'
             required
+            disabled={sending}
             className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white
             text-black placeholder-gray-400
-            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
+            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30
+            disabled:opacity-60'
             name='name'/>
           <motion.input
             initial={{ x: 50, opacity: 0}}
@@ -89,9 +107,11 @@ const Contact = () => {
             type='email'
             placeholder='Enter your email'
             required
+            disabled={sending}
             className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white
             text-black placeholder-gray-400
-            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
+            dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30
+            disabled:opacity-60'
             name='email'/>
         </div>
         <motion.textarea
@@ -102,22 +122,47 @@ const Contact = () => {
           rows='6'
           placeholder='Enter your message'
           required
+          disabled={sending}
           className='w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6
           text-black placeholder-gray-400
-          dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30'
+          dark:bg-darkHover/30 dark:text-white dark:placeholder-gray-400 dark:border-white/30
+          disabled:opacity-60'
           name='message'></motion.textarea>
 
         <motion.button
-          whileHover={{ scale: 1.05 }}
+          whileHover={sending ? {} : { scale: 1.05 }}
           transition={{ duration: 0.3 }}
           type='submit'
+          disabled={sending}
           className='py-3 px-8 w-max flex items-center justify-between gap-2  
-          text-white rounded-full mx-auto hover:bg-black dark:hover:bg-darkHover duration-500 cursor-pointer'
+          text-white rounded-full mx-auto hover:bg-black dark:hover:bg-darkHover duration-500 cursor-pointer
+          disabled:opacity-60 disabled:cursor-not-allowed'
         >
-          Submit now 
+          {sending ? (
+            <>
+              <svg className='animate-spin w-4 h-4' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'>
+                <circle className='opacity-25' cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='4' />
+                <path className='opacity-75' fill='currentColor' d='M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z' />
+              </svg>
+              Sending...
+            </>
+          ) : (
+            'Submit now'
+          )}
         </motion.button>
 
-         <p className='mt-4'>{result}</p>
+         <p
+           aria-live='polite'
+           className={`mt-4 text-center ${
+             isError
+               ? 'text-red-600 dark:text-red-400'
+               : result === 'Form Submitted Successfully'
+               ? 'text-green-600 dark:text-green-400'
+               : ''
+           }`}
+         >
+           {result}
+         </p>
       </motion.form>
     </motion.div>
   );

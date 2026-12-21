@@ -2,6 +2,7 @@ import { assets } from '@/assets/assets'
 import Image from 'next/image'
 import React, { useEffect, useRef, useState } from 'react'
 import ThemeToggle from './ThemeToggle'
+import MusicPlayer from './MusicPlayer'
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => { 
   const [isScroll, setIsScroll] = useState(false)
@@ -51,6 +52,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         </ul>
 
         <div className='flex items-center gap-4'> 
+           <MusicPlayer />
           
           <ThemeToggle />
 
