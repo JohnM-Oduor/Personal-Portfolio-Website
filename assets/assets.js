@@ -87,32 +87,32 @@ export const workData = [
         description: 'Add, edit, complete, and delete tasks to stay organized.',
         bgImage: '/work-2.png',
         tech: ['Next.js', 'Tailwind', 'JavaScript'],
-        liveUrl: '',   // e.g. 'https://your-task-manager.vercel.app'
-        githubUrl: '', // e.g. 'https://github.com/JohnM-Oduor/task-manager'
+        liveUrl:  'https://task-manager-ap.netlify.app/',
+        githubUrl: 'https://github.com/JohnM-Oduor/Todo-App-Project'
     },
     {
         title: 'Registration App',
         description: 'Responsive sign-up form with input validation.',
         bgImage: '/work-3.png',
         tech: ['React', 'CSS', 'JavaScript'],
-        liveUrl: '',
-        githubUrl: '',
+        liveUrl: 'https://registration-interface.netlify.app/',
+        githubUrl: 'https://github.com/JohnM-Oduor/Registration-Form-App',
     },
     {
         title: 'Dragon Game',
         description: 'Interactive browser game built with vanilla web technologies.',
         bgImage: '/work-1.png',
         tech: ['HTML', 'CSS', 'JavaScript'],
-        liveUrl: '',
-        githubUrl: '',
+        liveUrl: 'https://rp-g-dragon-repeller.netlify.app/',
+        githubUrl: 'https://github.com/JohnM-Oduor/RPG---Dragon-Repeller-Game',
     },
     {
         title: 'Cat Photo Gallery',
         description: 'Responsive photo gallery layout with a clean grid design.',
         bgImage: '/work-4.png',
         tech: ['HTML', 'CSS'],
-        liveUrl: '',
-        githubUrl: '',
+        liveUrl: 'https://photogalleryproject.netlify.app/',
+        githubUrl: 'https://github.com/JohnM-Oduor/Photo-Gallery-Project',
     },
 ]
 

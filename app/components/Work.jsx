@@ -38,8 +38,16 @@ const Work = () => {
             initial={{ opacity: 0}}
             whileInView={{ opacity: 1}}
             transition={{delay: 0.9, duration: 0.6}}
-         className='grid grid-cols-auto lg:grid-cols-4 my-10 gap-5'>
-            {workData.map((project, index)=>(
+         className='grid grid-cols-1 lg:grid-cols-4 my-10 gap-5'>
+            {workData.map((project, index)=>{
+              // Each project uses its own link: live demo first, GitHub as fallback
+              const iconLink = project.liveUrl || project.githubUrl
+
+              const iconClasses = `shrink-0 border rounded-full border-black dark:border-white w-9 aspect-square flex items-center justify-center 
+                shadow-[2px_2px_0_0_#000] dark:shadow-[2px_2px_0_0_#fff] group-hover:bg-lime-300 hover:scale-105 active:scale-95 active:translate-y-[2px] 
+                transition duration-200 ease-in-out`
+
+              return (
                 <motion.div 
                 whileHover={{ scale: 1.05}}
                 transition={{ duration: 0.3}}
@@ -50,23 +58,31 @@ const Work = () => {
                 style={{backgroundImage: `url(${project.bgImage})`}}>
                     <div className='bg-white dark:bg-darkTheme dark:border dark:border-white/30 w-10/12 rounded-md absolute bottom-5
                     left-1/2 -translate-x-1/2 py-3 px-5 flex items-center
-                    justify-between duration-500 group-hover:bottom-7 min-h-[110px]'>
-                      <div>
+                    justify-between gap-3 duration-500 group-hover:bottom-7 min-h-[110px]'>
+                      <div className='min-w-0'>
                           <h2 className='font-semibold'>{project.title}</h2>
                           <p className='text-sm text-gray-700 dark:text-white/80'>{project.description}</p>
-                    </div> 
-                    <div
-                        className='border rounded-full border-black dark:border-white w-9 aspect-square flex items-center justify-center 
-                       shadow-[2px_2px_0_0_#000] dark:shadow-[2px_2px_0_0_#fff] group-hover:bg-lime-300 hover:scale-105 active:scale-95 active:translate-y-[2px] 
-                      transition duration-200 ease-in-out'>
-                     
-                   <Image src={assets.send_icon} alt='send icon' className='w-5 dark:invert dark:group-hover:invert-0' />
-                 </div>
+                      </div> 
+
+                      {iconLink ? (
+                        <a
+                          href={iconLink}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          aria-label={`Open ${project.title}`}
+                          className={`${iconClasses} cursor-pointer`}>
+                          <Image src={assets.send_icon} alt='' className='w-5 dark:invert dark:group-hover:invert-0' />
+                        </a>
+                      ) : (
+                        <div className={iconClasses}>
+                          <Image src={assets.send_icon} alt='' className='w-5 dark:invert dark:group-hover:invert-0' />
+                        </div>
+                      )}
 
                     </div>
-                      
                 </motion.div>
-            ))}
+              )
+            })}
          </motion.div>
            <p className='text-center max-w-2xl mx-auto mt-5 mb-12
            font-Ovo mb-[-30]'>Click the the link below to see the live demo projects</p>
